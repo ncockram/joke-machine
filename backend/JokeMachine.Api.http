@@ -1,0 +1,6 @@
+@JokeMachine.Api_HostAddress = http://localhost:5092
+
+GET {{JokeMachine.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

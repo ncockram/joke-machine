@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: Joke Machine API
+  description: Random joke retrieval system backend API
+  version: 1.0.0
+  contact:
+    name: Joke Machine Development Team
+
+servers:
+  - url: http://localhost:5000
+    description: Development server
+  - url: https://localhost:5001
+    description: Development server (HTTPS)
+
+paths:
+  /api/jokes/random:
+    get:
+      summary: Get a random joke
+      description: Retrieves a random joke from one of the configured external APIs
+      operationId: getRandomJoke
+      responses:
+        '200':
+          description: Successfully retrieved a joke
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JokeResponse'
+              examples:
+                setupPunchline:
+                  summary: Two-part joke example
+                  value:
+                    id: "123"
+                    content: null
+                    setup: "Why don't scientists trust atoms?"
+                    punchline: "Because they make up everything!"
+                    source: "official-joke-api"
+                    category: "science"
+                    timestamp: "2025-09-21T10:30:00Z"
+                singleLine:
+                  summary: Single-line joke example
+                  value:
+                    id: "456"
+                    content: "I told my wife she was drawing her eyebrows too high. She looked surprised."
+                    setup: null
+                    punchline: null
+                    source: "icanhazdadjoke"
+                    category: null
+                    timestamp: "2025-09-21T10:30:00Z"
+        '503':
+          description: All joke APIs are unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: "Service Busted - Try Again Later"
+                message: "All external joke APIs are currently unavailable"
+                timestamp: "2025-09-21T10:30:00Z"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/health:
+    get:
+      summary: Health check endpoint
+      description: Returns the health status of the API
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2025-09-21T10:30:00Z"
+
+components:
+  schemas:
+    JokeResponse:
+      type: object
+      required:
+        - id
+        - source
+        - timestamp
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the joke
+          example: "123"
+        content:
+          type: string
+          nullable: true
+          description: Complete joke text for single-line jokes
+          maxLength: 1000
+          example: "Why did the scarecrow win an award? Because he was outstanding in his field!"
+        setup:
+          type: string
+          nullable: true
+          description: Setup portion for two-part jokes
+          maxLength: 500
+          example: "Why don't scientists trust atoms?"
+        punchline:
+          type: string
+          nullable: true
+          description: Punchline portion for two-part jokes
+          maxLength: 500
+          example: "Because they make up everything!"
+        source:
+          type: string
+          description: Source API identifier
+          enum: ["official-joke-api", "icanhazdadjoke"]
+          example: "official-joke-api"
+        category:
+          type: string
+          nullable: true
+          description: Joke category if available
+          example: "science"
+        timestamp:
+          type: string
+          format: date-time
+          description: When the joke was retrieved
+          example: "2025-09-21T10:30:00Z"
+      oneOf:
+        - required: ["content"]
+          properties:
+            setup:
+              type: "null"
+            punchline:
+              type: "null"
+        - required: ["setup", "punchline"]
+          properties:
+            content:
+              type: "null"
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - timestamp
+      properties:
+        error:
+          type: string
+          description: Error message for display
+          example: "Service Busted - Try Again Later"
+        message:
+          type: string
+          description: Detailed error description
+          example: "All external joke APIs are currently unavailable"
+        timestamp:
+          type: string
+          format: date-time
+          description: When the error occurred
+          example: "2025-09-21T10:30:00Z"
