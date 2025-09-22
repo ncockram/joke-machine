@@ -24,7 +24,7 @@ dotnet restore
 # Run backend API
 dotnet run
 ```
-**Expected Result**: API starts on `https://localhost:5001` and `http://localhost:5000`
+**Expected Result**: API starts on `http://localhost:5092`
 
 ### Frontend Setup (2 minutes)
 ```bash
@@ -46,7 +46,7 @@ npm start
 2. **Expected**: See "Welcome To Joke-Machine" centered at top
 3. **Expected**: See "New Joke?" button centered below
 4. **Expected**: See empty area below button
-5. **Expected**: See footer with "Last updated: [timestamp]"
+5. **Expected**: See footer with "Loading time: [timestamp]"
 
 #### Test 2: Joke Retrieval
 1. **Action**: Click "New Joke?" button
@@ -70,7 +70,7 @@ npm start
 
 ### Health Check
 ```bash
-curl http://localhost:5000/api/health
+curl http://localhost:5092/health
 ```
 **Expected Response**:
 ```json
@@ -82,7 +82,7 @@ curl http://localhost:5000/api/health
 
 ### Direct Joke API
 ```bash
-curl http://localhost:5000/api/jokes/random
+curl http://localhost:5092/api/jokes
 ```
 **Expected Response Examples**:
 
@@ -116,7 +116,7 @@ curl http://localhost:5000/api/jokes/random
 
 **Official Joke API**:
 ```bash
-curl https://official-joke-api.appspot.com/jokes/random
+curl https://official-joke-api.appspot.com/random_joke
 ```
 Expected: `{"type":"general","setup":"...","punchline":"...","id":123}`
 
@@ -168,7 +168,7 @@ npm test
 ### Response Time Check
 ```bash
 # Test API response time
-curl -w "@curl-format.txt" -o /dev/null -s http://localhost:5000/api/jokes/random
+curl -w "@curl-format.txt" -o /dev/null -s http://localhost:5092/api/jokes
 ```
 
 **Expected**: Total time < 500ms (constitutional requirement)
@@ -177,7 +177,7 @@ curl -w "@curl-format.txt" -o /dev/null -s http://localhost:5000/api/jokes/rando
 ```bash
 # Simple concurrent requests test
 for i in {1..10}; do
-  curl http://localhost:5000/api/jokes/random &
+  curl http://localhost:5092/api/jokes &
 done
 wait
 ```

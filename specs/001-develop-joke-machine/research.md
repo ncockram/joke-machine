@@ -8,13 +8,13 @@
 
 ### Decision: Multi-API Strategy with Fallback
 Selected APIs for implementation:
-1. **Official Joke API** - `https://official-joke-api.appspot.com/jokes/random`
+1. **Official Joke API** - `https://official-joke-api.appspot.com/random_joke`
 2. **icanhazdadjoke** - `https://icanhazdadjoke.com/`
 
 ### API Specifications
 
 #### 1. Official Joke API
-**Endpoint**: `GET https://official-joke-api.appspot.com/jokes/random`  
+**Endpoint**: `GET https://official-joke-api.appspot.com/random_joke`  
 **Authentication**: None required  
 **Request Headers**: None required (default Content-Type: application/json)  
 **Rate Limiting**: Not documented but appears generous  

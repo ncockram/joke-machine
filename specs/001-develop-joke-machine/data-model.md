@@ -52,14 +52,14 @@
 
 **Validation Rules**:
 - Timestamp must be current UTC time
-- FormattedDisplay follows format: "Last updated: MM/dd/yyyy HH:mm:ss"
+- FormattedDisplay follows format: "Loading time: MM/dd/yyyy HH:mm:ss"
 
 ## API Contracts
 
 ### External API Schemas
 
 #### Official Joke API Response
-**Endpoint**: `GET https://official-joke-api.appspot.com/jokes/random`  
+**Endpoint**: `GET https://official-joke-api.appspot.com/random_joke`  
 **Headers**: None required
 ```json
 {

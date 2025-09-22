@@ -9,14 +9,14 @@
 ### 1. Official Joke API Integration
 
 #### Endpoint Configuration
-- **URL**: `https://official-joke-api.appspot.com/jokes/random`
+- **URL**: `https://official-joke-api.appspot.com/random_joke`
 - **Method**: `GET`
 - **Protocol**: HTTPS only
 - **Port**: 443 (default HTTPS)
 
 #### Request Requirements
 ```http
-GET /jokes/random HTTP/1.1
+GET /random_joke HTTP/1.1
 Host: official-joke-api.appspot.com
 User-Agent: {application-name}
 Accept: application/json

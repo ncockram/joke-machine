@@ -3,18 +3,21 @@ using Microsoft.Extensions.Logging;
 using Moq;
 using Moq.Protected;
 using Xunit;
+using JokeMachine.Api.Services;
 
 namespace JokeMachine.Api.Tests.Unit
 {
     public class JokeServiceTests
     {
         private readonly Mock<ILogger<JokeService>> _mockLogger;
+        private readonly Mock<ICacheService> _mockCacheService;
         private readonly Mock<HttpMessageHandler> _mockHttpHandler;
         private readonly HttpClient _httpClient;
 
         public JokeServiceTests()
         {
             _mockLogger = new Mock<ILogger<JokeService>>();
+            _mockCacheService = new Mock<ICacheService>();
             _mockHttpHandler = new Mock<HttpMessageHandler>();
             _httpClient = new HttpClient(_mockHttpHandler.Object);
         }
@@ -38,7 +41,7 @@ namespace JokeMachine.Api.Tests.Unit
                     Content = new StringContent(jsonResponse)
                 });
 
-            var jokeService = new JokeService(_httpClient, _mockLogger.Object);
+            var jokeService = new JokeService(_httpClient, _mockLogger.Object, _mockCacheService.Object);
 
             // Act
             var result = await jokeService.GetRandomJokeAsync();
@@ -60,7 +63,7 @@ namespace JokeMachine.Api.Tests.Unit
                     ItExpr.IsAny<CancellationToken>())
                 .ThrowsAsync(new HttpRequestException("API is down"));
 
-            var jokeService = new JokeService(_httpClient, _mockLogger.Object);
+            var jokeService = new JokeService(_httpClient, _mockLogger.Object, _mockCacheService.Object);
 
             // Act & Assert
             await Assert.ThrowsAsync<HttpRequestException>(() => jokeService.GetRandomJokeAsync());
@@ -84,7 +87,7 @@ namespace JokeMachine.Api.Tests.Unit
                     Content = new StringContent("{\"setup\":\"Test\",\"punchline\":\"Test\"}")
                 });
 
-            var jokeService = new JokeService(_httpClient, _mockLogger.Object);
+            var jokeService = new JokeService(_httpClient, _mockLogger.Object, _mockCacheService.Object);
 
             // Act
             var result = await jokeService.GetRandomJokeAsync();
@@ -103,7 +106,7 @@ namespace JokeMachine.Api.Tests.Unit
         public async Task GetRandomJokeAsync_ShouldSelectRandomApi()
         {
             // This test will fail until multiple API support is implemented
-            var jokeService = new JokeService(_httpClient, _mockLogger.Object);
+            var jokeService = new JokeService(_httpClient, _mockLogger.Object, _mockCacheService.Object);
 
             // Act - call multiple times to test randomization
             var jokes = new List<object>();

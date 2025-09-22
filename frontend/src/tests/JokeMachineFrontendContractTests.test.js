@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import App from '../../App';
+import App from '../App';
 
 describe('Joke Machine Frontend Contract Tests', () => {
   test('should render Welcome To Joke-Machine title', () => {

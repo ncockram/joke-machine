@@ -72,7 +72,7 @@ A user visits the Joke Machine web application to get entertainment through rand
 - **API Response**: Data structure containing joke content returned from external joke service endpoints
 
 ### Joke APIs
-- https://official-joke-api.appspot.com/jokes/random
+- https://official-joke-api.appspot.com/random_joke
 - https://icanhazdadjoke.com/
 
 

@@ -1,0 +1,522 @@
+/* Enhanced App.css - Joke Machine Specific Styles */
+@import './variables.css';
+@import './global.css';
+@import './components.css';
+@import './responsive.css';
+
+/* Main App Layout */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, 
+    var(--background-primary) 0%, 
+    var(--background-secondary) 100%);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background decoration */
+.App::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 25% 25%, 
+    rgba(97, 218, 251, 0.03) 0%, 
+    transparent 50%),
+    radial-gradient(circle at 75% 75%, 
+    rgba(97, 218, 251, 0.02) 0%, 
+    transparent 50%);
+  z-index: -1;
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  33% {
+    transform: rotate(1deg) translate(30px, -30px);
+  }
+  66% {
+    transform: rotate(-1deg) translate(-20px, 20px);
+  }
+}
+
+/* Header */
+.App-header {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-2xl);
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.App-header h1 {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-3xl);
+  text-align: center;
+  background: linear-gradient(45deg, 
+    var(--primary-color), 
+    var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+.App-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--primary-color), 
+    transparent);
+  border-radius: var(--border-radius-full);
+}
+
+/* Joke Button Enhanced Styling */
+.joke-button {
+  background: linear-gradient(135deg, 
+    var(--primary-color) 0%, 
+    var(--primary-dark) 100%);
+  border: none;
+  padding: var(--spacing-lg) var(--spacing-3xl);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--background-primary);
+  border-radius: var(--border-radius-2xl);
+  cursor: pointer;
+  margin-bottom: var(--spacing-3xl);
+  transition: all var(--transition-normal);
+  min-width: 200px;
+  min-height: 60px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.joke-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent);
+  transition: left var(--transition-slow);
+}
+
+.joke-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.joke-button:hover::before {
+  left: 100%;
+}
+
+.joke-button:active {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+.joke-button:disabled {
+  background: linear-gradient(135deg, 
+    var(--text-muted) 0%, 
+    var(--text-secondary) 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.joke-button:disabled::before {
+  display: none;
+}
+
+/* Loading state */
+.joke-button.loading {
+  background: linear-gradient(135deg, 
+    var(--text-secondary) 0%, 
+    var(--text-muted) 100%);
+  position: relative;
+}
+
+.joke-button.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 3px solid transparent;
+  border-top: 3px solid var(--text-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.joke-button.loading .btn-text {
+  opacity: 0;
+}
+
+/* Joke Display Enhanced */
+.joke-display {
+  max-width: 700px;
+  width: 100%;
+  min-height: 200px;
+  padding: var(--spacing-3xl);
+  background: var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-2xl);
+  margin: var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+}
+
+.joke-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(97, 218, 251, 0.02) 0%, 
+    rgba(97, 218, 251, 0.01) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.joke-display:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Joke display states */
+.joke-display.loading {
+  background: var(--background-tertiary);
+  border: 2px dashed var(--primary-color);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    border-color: var(--primary-color);
+    background-color: var(--background-tertiary);
+  }
+  50% {
+    border-color: var(--primary-light);
+    background-color: var(--background-secondary);
+  }
+}
+
+.joke-display.error {
+  background: var(--background-error);
+  border: 2px solid var(--accent-color);
+  color: var(--text-error);
+}
+
+.joke-display.placeholder {
+  background: var(--background-secondary);
+  color: var(--text-secondary);
+  font-style: italic;
+  border: 2px dashed var(--border-color);
+}
+
+/* Loading spinner enhanced */
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--background-secondary);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+}
+
+.loading-spinner::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border: 2px solid transparent;
+  border-top: 2px solid var(--primary-light);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite reverse;
+}
+
+/* Joke content styling */
+.setup-punchline-joke .setup {
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-size-xl);
+  text-align: center;
+  position: relative;
+}
+
+.setup-punchline-joke .setup::after {
+  content: '🤔';
+  position: absolute;
+  top: -10px;
+  right: -30px;
+  font-size: var(--font-size-lg);
+}
+
+.setup-punchline-joke .punchline {
+  font-style: italic;
+  color: var(--primary-color);
+  font-size: var(--font-size-lg);
+  text-align: center;
+  position: relative;
+  animation: fadeInUp 0.5s ease-out 0.3s both;
+}
+
+.setup-punchline-joke .punchline::before {
+  content: '😄';
+  position: absolute;
+  top: -10px;
+  left: -30px;
+  font-size: var(--font-size-lg);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.single-line-joke p {
+  font-size: var(--font-size-xl);
+  margin: 0;
+  text-align: center;
+  position: relative;
+}
+
+.single-line-joke p::before {
+  content: '😂';
+  position: absolute;
+  top: -5px;
+  left: -40px;
+  font-size: var(--font-size-xl);
+}
+
+/* Joke metadata */
+.joke-metadata {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color-light);
+  width: 100%;
+  text-align: center;
+}
+
+.joke-metadata small {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  background: var(--background-tertiary);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--border-radius-full);
+  display: inline-block;
+}
+
+/* Footer enhanced */
+.App-footer {
+  padding: var(--spacing-xl);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  width: 100%;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    var(--background-footer) 50%);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.App-footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.App-footer a:hover {
+  color: var(--primary-light);
+  text-decoration: underline;
+}
+
+/* Mobile responsive enhancements */
+@media (max-width: 768px) {
+  .App-header {
+    padding: var(--spacing-xl);
+  }
+  
+  .App-header h1 {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-2xl);
+  }
+  
+  .joke-display {
+    max-width: 95%;
+    padding: var(--spacing-xl);
+    font-size: var(--font-size-base);
+    min-height: 160px;
+  }
+  
+  .joke-button {
+    font-size: var(--font-size-lg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    min-width: 180px;
+    min-height: 50px;
+  }
+  
+  .setup-punchline-joke .setup {
+    font-size: var(--font-size-lg);
+  }
+  
+  .setup-punchline-joke .punchline {
+    font-size: var(--font-size-base);
+  }
+  
+  .single-line-joke p {
+    font-size: var(--font-size-lg);
+  }
+  
+  /* Hide emoji decorations on mobile for cleaner look */
+  .setup-punchline-joke .setup::after,
+  .setup-punchline-joke .punchline::before,
+  .single-line-joke p::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .App-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .joke-display {
+    margin: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+  
+  .joke-button {
+    min-width: 160px;
+    font-size: var(--font-size-base);
+  }
+}
+
+/* High contrast mode enhancements */
+@media (prefers-contrast: high) {
+  .joke-button {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .joke-display {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .App-header h1 {
+    -webkit-text-fill-color: var(--text-primary);
+    color: var(--text-primary);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .App::before {
+    animation: none;
+  }
+  
+  .joke-button::before {
+    transition: none;
+  }
+  
+  .loading-spinner,
+  .loading-spinner::after {
+    animation: none;
+  }
+  
+  .joke-display.loading {
+    animation: none;
+  }
+  
+  .setup-punchline-joke .punchline {
+    animation: none;
+  }
+}
+
+/* Focus management for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-color);
+  color: var(--background-primary);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--border-radius-md);
+  z-index: var(--z-modal);
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Print styles */
+@media print {
+  .App {
+    background: white;
+    color: black;
+  }
+  
+  .App::before {
+    display: none;
+  }
+  
+  .joke-button {
+    display: none;
+  }
+  
+  .joke-display {
+    background: white;
+    border: 1px solid black;
+    box-shadow: none;
+  }
+  
+  .App-footer {
+    background: white;
+  }
+}
